@@ -1,4 +1,4 @@
-theme = light:Rose Pine Dawn,dark:Rose Pine
+theme = light:Rose Pine Dawn,dark:Rose Pine Black
 font-size = 12
 
 keybind = ctrl+s>v=new_split:right
