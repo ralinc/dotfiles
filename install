@@ -33,9 +33,12 @@ if [[ $OSTYPE == darwin* ]]; then
   mkdir -p .config/ghostty
   ln -sf $DIR/ghostty/config .config/ghostty/config
   ln -sfn $DIR/ghostty/themes .config/ghostty/themes
+
+  mkdir -p .config/rex
+  ln -sf $DIR/rex/init.lua .config/rex/init.lua
 fi
 
-for link in .*(N-@) .config/{nvim,ghostty}/*(N-@); do
+for link in .*(N-@) .config/{nvim,ghostty,rex}/*(N-@); do
   if [[ $(readlink $link) == $DIR/* ]]; then
     rm $link
   fi
