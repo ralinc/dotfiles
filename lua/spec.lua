@@ -12,6 +12,19 @@ local function send(runner, cmd)
       { 'tmux', 'send-keys', '-t', pane, '-l', text, ';', 'send-keys', '-t', pane, 'Enter' },
       { detach = true }
     )
+  elseif vim.env.REX_BLOCK then
+    local window =
+      vim.json.decode(vim.fn.system { 'rex', 'block', 'inspect', vim.env.REX_BLOCK, '--json' }).block.window_id
+    local panes = vim.fn.systemlist { 'rex', 'block', 'ls', '-w', window, '-q', '--short=false' }
+    local pane
+    if #panes == 1 then
+      pane =
+        vim.json.decode(vim.fn.system { 'rex', 'split', '-b', vim.env.REX_BLOCK, '--focus=false', '--json' }).block_ids[1]
+    else
+      pane = panes[(vim.fn.index(panes, vim.env.REX_BLOCK) + 1) % #panes + 1]
+    end
+
+    vim.fn.jobstart({ 'rex', 'send', '-b', pane, text .. '\r' }, { detach = true })
   elseif vim.env.WEZTERM_PANE then
     local pane = vim.trim(vim.fn.system 'wezterm cli get-pane-direction Next')
     if pane == vim.env.WEZTERM_PANE then
