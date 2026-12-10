@@ -17,7 +17,6 @@ vim.opt.rtp:prepend(lazypath)
 require('lazy').setup({
   'christoomey/vim-tmux-navigator',
   'tpope/vim-fugitive',
-  'tpope/vim-rails',
 
   {
     'rose-pine/neovim',
