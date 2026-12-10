@@ -56,18 +56,11 @@ require('lazy').setup({
         jsonc = { 'prettier' },
         lua = { 'stylua' },
         markdown = { 'prettier' },
-        python = function(bufnr)
-          if require('conform').get_formatter_info('ruff_format', bufnr).available then
-            return { 'ruff_format' }
-          else
-            return { 'black', 'isort' }
-          end
-        end,
+        python = { 'ruff_format' },
         scss = { 'prettier' },
         sql = { 'sqlfluff' },
         typescript = { 'prettier' },
         typescriptreact = { 'prettier' },
-        xml = { 'xmlformatter' },
         yaml = { 'prettier' },
         zsh = { 'beautysh' },
       },
