@@ -69,6 +69,9 @@ vim.keymap.set('n', '<leader>k', 'yyP')
 
 vim.keymap.set('n', '<leader><leader>', '<C-^>')
 vim.keymap.set('n', '<leader><CR>', ':noh<CR>')
+vim.keymap.set('n', '<leader>Q', function()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace 'nvim.multicursor', 0, -1)
+end)
 
 vim.keymap.set('n', '<leader>q', ':q<CR>')
 vim.keymap.set('n', '<leader>w', ':w<CR>')
