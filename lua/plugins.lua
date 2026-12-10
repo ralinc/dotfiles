@@ -72,6 +72,7 @@ require('lazy').setup({
 
   {
     'nvim-tree/nvim-tree.lua',
+    lazy = true,
     opts = {
       filters = { dotfiles = true },
       view = {
@@ -98,6 +99,15 @@ require('lazy').setup({
 
   {
     'nvim-telescope/telescope.nvim',
+    lazy = true,
+    init = function()
+      local select = vim.ui.select
+      vim.ui.select = function(...)
+        vim.ui.select = select
+        require 'telescope'
+        vim.ui.select(...)
+      end
+    end,
     dependencies = {
       'nvim-lua/plenary.nvim',
       {

@@ -30,7 +30,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
       vim.keymap.set('n', keys, func, { buffer = event.buf })
     end
 
-    local builtin = require 'telescope.builtin'
+    local builtin = require 'picker'
 
     map(',d', builtin.lsp_definitions)
     map(',t', builtin.lsp_type_definitions)

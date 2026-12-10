@@ -1,4 +1,4 @@
-local tb = require 'telescope.builtin'
+local tb = require 'picker'
 vim.keymap.set('n', '<C-p>', tb.find_files)
 vim.keymap.set('n', '<leader>fa', function()
   tb.find_files { cwd = vim.fn.getcwd() .. '/' .. vim.fn.input('> ', '', 'dir') }
