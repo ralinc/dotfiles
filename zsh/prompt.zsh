@@ -31,6 +31,4 @@ function precmd {
     _prompt_git=" $vcs_info_msg_0_ $symbol$arrow"
 }
 
-setopt prompt_subst
-
 PROMPT='%F{146}%2~%f${_prompt_git} $ '

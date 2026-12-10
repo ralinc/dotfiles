@@ -6,10 +6,6 @@ setopt no_list_beep
 setopt no_beep
 setopt hist_ignore_all_dups
 setopt hist_reduce_blanks
-setopt autocd
-setopt autopushd
-setopt extended_history
-unsetopt correctall
 unsetopt nomatch
 unsetopt multios
 
