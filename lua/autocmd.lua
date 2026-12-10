@@ -27,7 +27,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('my.lsp', {}),
   callback = function(event)
     local map = function(keys, func)
-      vim.keymap.set('n', keys, func, { buffer = event.buf })
+      vim.keymap.set('n', keys, func, { buf = event.buf })
     end
 
     local builtin = require 'picker'
